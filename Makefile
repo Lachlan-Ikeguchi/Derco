@@ -2,7 +2,11 @@ config:
 	cd server && make config
 	cd client && make config
 
-build: config
+check: config
+	cd server && make check
+	cd client && make check
+
+build: check
 	cd server && make build
 	cd client && make build
 

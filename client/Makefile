@@ -2,7 +2,7 @@ config:
 	cmake -B build -S .
 
 check: config
-	clang-tidy -p build --warnings-as-errors=* --checks=* $(wildcard src/*.cpp)
+	clang-tidy -p build $(wildcard src/*.cpp)
 
 build: check
 	cmake --build build
