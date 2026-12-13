@@ -1,0 +1,66 @@
+# Personal clang-format style: LLVM base, 4-space, Allman.
+#
+# Convention (borrowed from the Microsoft STL team): every uncommented line
+# deviates from the LLVM default, and the default is noted next to it.
+# Options left at their default are omitted, so this file stays a pure
+# list of overrides.
+
+BasedOnStyle: LLVM
+
+# ---------------------------------------------------------------- layout ---
+IndentWidth: 4                          # default: 2
+ColumnLimit: 0                          # default: 80; 0 = never reflow or join lines
+UseTab: Never                           # default: Never (kept explicit)
+AccessModifierOffset: -4                # default: -2
+
+# ------------------------------------------------------ braces & control ---
+BreakBeforeBraces: Allman               # default: Attach
+AllowShortIfStatementsOnASingleLine: true   # default: Never
+IndentCaseLabels: true                  # default: false
+
+# ------------------------------ breaking (visible on manual line breaks) ---
+BreakConstructorInitializers: AfterColon    # default: BeforeColon
+BreakInheritanceList: AfterColon            # default: BeforeColon
+IndentPPDirectives: AfterHash               # default: None
+
+# ------------------------------------------------------------ alignment ---
+AlignArrayOfStructures: Right           # default: None
+
+AlignConsecutiveMacros:                # default: disabled
+    Enabled: true
+    AcrossEmptyLines: false            # default: false
+    AcrossComments: true               # default: false
+
+AlignConsecutiveAssignments:           # default: disabled
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: true
+    AlignCompound: true                # default: false
+    EnumAssignments: true              # default: false; newest clang-format only
+    PadOperators: false                # default: true
+
+AlignConsecutiveBitFields:             # default: disabled
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: true
+
+AlignConsecutiveDeclarations:          # default: disabled
+    Enabled: true
+    AcrossEmptyLines: false
+    AcrossComments: true
+    AlignFunctionDeclarations: true    # default: true (kept explicit)
+    AlignFunctionPointers: true        # default: false
+
+AlignConsecutiveShortCaseStatements:   # default: disabled; acts on short case
+    Enabled: true                      # expressions (allowed by default), not
+    AcrossEmptyLines: false            # case labels unless
+    AcrossComments: true               # AllowShortCaseLabelsOnASingleLine: true
+    AlignCaseArrows: true              # default: false
+    AlignCaseColons: true              # default: false
+
+# ------------------------------------------------------------ namespaces ---
+NamespaceIndentation: All              # default: None
+FixNamespaceComments: true            # default: true (kept explicit)
+
+# ----------------------------------------------------------------- files ---
+InsertNewlineAtEOF: true               # default: false
