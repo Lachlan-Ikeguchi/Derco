@@ -7,6 +7,13 @@ check: config
 build: check
 	cmake --build build
 
+memcheck: build
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./bin/derco-client $(ARGS)
+
+massif: build
+	valgrind --tool=massif ./bin/derco-client $(ARGS)
+	ms_print massif.out.* > massif.txt
+
 clean:
 	rm -rf build
 	rm -rf bin

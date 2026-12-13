@@ -6,6 +6,12 @@
 #include <stdio.h>
 #include <string.h>
 
+struct server_config
+{
+    char camera_path[CAMERA_PATH_MAX_LENGTH];
+    char socket_path[SOCKET_PATH_MAX_LENGTH];
+};
+
 static void print_help()
 {
     (void)printf("Accepted flags:\n"
@@ -38,12 +44,6 @@ static void set_path(char *destination, size_t max_length, const char *source)
     ASSERT(strlen(source) < max_length);
     (void)snprintf(destination, max_length, "%s", source);
 }
-
-struct server_config
-{
-    char camera_path[CAMERA_PATH_MAX_LENGTH];
-    char socket_path[SOCKET_PATH_MAX_LENGTH];
-};
 
 static void process_argument(int argc, char *argv[], uint8_t index, bool processed[], struct server_config *config)
 {
