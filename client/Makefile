@@ -1,11 +1,11 @@
 config:
 	cmake -B build -S .
-	scan-build cmake -B build-scan -S .
+	scan-build --use-c++=clang++ cmake -B build-scan -S .
 
 check: config
 	clang-tidy -p build $(wildcard src/*.cpp)
 	cppcheck --project=build/compile_commands.json --file-filter=src/* --enable=all --suppress=missingIncludeSystem --error-exitcode=1
-	scan-build cmake --build build-scan
+	scan-build --use-c++=clang++ cmake --build build-scan
 
 build: check
 	cmake --build build
@@ -19,6 +19,7 @@ massif: build
 
 clean:
 	rm -rf build
+	rm -rf build-scan
 	rm -rf bin
 
 format:

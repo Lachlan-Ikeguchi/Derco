@@ -1,9 +1,12 @@
 #include "main.hpp"
 #include "utils.hpp"
 
+#include <bits/pthreadtypes.h>
+#include <pthread.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 struct server_config
@@ -68,6 +71,8 @@ static void process_argument(int argc, char *argv[], uint8_t index, bool process
     }
 }
 
+void *print_number_function(void *ptr);
+
 int main(int argc, char *argv[])
 {
     ASSERT(argc < MAX_ARGUMENTS);
@@ -89,23 +94,19 @@ int main(int argc, char *argv[])
 
     report_unprocessed(argc, argv, argument_processed_flag);
 
-void *print_number_function(void *ptr);
-
-int main(int argc, char *argv[])
-{
     pthread_t threads[NUMBER_OF_THREADS];
 
     int integers[NUMBER_OF_THREADS];
 
     for (int i = 0; i < NUMBER_OF_THREADS; i++)
     {
-        integers[i] = i*2;
+        integers[i] = i * 2;
     }
 
     for (int i = 0; i < NUMBER_OF_THREADS; i++)
     {
-        pthread_create(&threads[i], NULL, print_number_function,
-                       (int *)&integers[i]);
+        pthread_create(&threads[i], nullptr, print_number_function,
+                       (&integers[i]));
     }
 
     return 0;
@@ -113,7 +114,7 @@ int main(int argc, char *argv[])
 
 void *print_number_function(void *ptr)
 {
-    int *number = (int *)ptr;
+    const int *number = static_cast<int *>(ptr);
     printf("%i\n", *number);
-    return NULL;
+    return nullptr;
 };
