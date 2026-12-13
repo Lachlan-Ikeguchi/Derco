@@ -20,7 +20,7 @@ static void print_help()
                  "    --socket [socket path, default: /tmp/derco-server.sock]\n");
 }
 
-static void report_unprocessed(int argc, char *argv[], const bool processed[])
+static void report_unprocessed(int argc, const char *const argv[], const bool processed[])
 {
     bool unprocessed_exists = false;
 
