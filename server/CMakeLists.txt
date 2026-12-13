@@ -9,7 +9,15 @@ set(CMAKE_GENERATOR Ninja)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin)
 
-add_compile_options(-Wall -Wextra -Wpedantic -save-temps)
+add_compile_options(
+    -Weverything
+    -Werror
+    -Wno-padded
+    -Wno-weak-vtables
+    -Wno-unsafe-buffer-usage
+    -Wno-covered-switch-default
+    -save-temps
+)
 
 project(derco-server
     VERSION 0.1.0
