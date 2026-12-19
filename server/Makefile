@@ -4,7 +4,7 @@ config:
 
 check: config
 	clang-tidy -p build $(wildcard src/*.cpp)
-	cppcheck --project=build/compile_commands.json --file-filter=src/* --enable=all --suppress=missingIncludeSystem --error-exitcode=1
+	cppcheck --project=build/compile_commands.json --file-filter=src/* --enable=all --suppress=missingIncludeSystem --check-level=exhaustive --error-exitcode=1
 	scan-build --use-c++=clang++ cmake --build build-scan
 
 build: check

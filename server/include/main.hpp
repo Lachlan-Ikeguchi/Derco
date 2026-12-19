@@ -1,7 +1,7 @@
 #ifndef MAIN_HPP
 #define MAIN_HPP
 
-#define NUMBER_OF_THREADS 64
+#define NUMBER_OF_THREADS 10
 
 #define MAX_ARGUMENTS          8
 #define CAMERA_PATH_MAX_LENGTH 256
