@@ -26,8 +26,15 @@ project(derco-server
     LANGUAGES CXX
 )
 
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
+
 add_executable(derco-server
     src/main.cpp
+    src/camera.cpp
 )
 
 target_include_directories(derco-server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+target_link_libraries(derco-server PRIVATE PkgConfig::LIBCAMERA)

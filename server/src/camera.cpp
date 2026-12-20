@@ -1,0 +1,19 @@
+// PROJECT HEADERS
+
+#include "camera.hpp"
+
+// LIBRARY HEADERS
+
+
+// DATA STRUCTURES
+
+
+// FUNCTION PROTOTYPES
+
+
+// ROUTINES
+
+
+// INTERNALS
+
+
