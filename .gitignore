@@ -2,3 +2,4 @@ build/
 build-scan/
 bin/
 massif*
+result
